@@ -1,0 +1,847 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator allowlist document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the administrator."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Administrator email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when admin role was provisioned."
+        }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "TechnicianUser": {
+      "title": "TechnicianUser",
+      "description": "Authorized field technician profile keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the field technician."
+        },
+        "techId": {
+          "type": "string",
+          "description": "Internal RepairDekho fleet technician ID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Technician full name matching assigned booking records."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Technician contact phone number."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Technician Google sign-in email."
+        },
+        "specialty": {
+          "type": "string",
+          "description": "Hardware specialization."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Customer rating average."
+        },
+        "completedJobs": {
+          "type": "integer",
+          "description": "Total completed doorstep repairs."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "True when technician is active and permitted to sign in."
+        },
+        "inviteId": {
+          "type": "string",
+          "description": "Optional invite identifier used when technician self-claimed from email invite."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when technician account was provisioned."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["uid", "techId", "name", "phone", "specialty", "rating", "completedJobs", "isActive", "createdAt", "updatedAt"]
+    },
+    "TechnicianInvite": {
+      "title": "TechnicianInvite",
+      "description": "Admin-managed technician authorization invite keyed by deterministic email hash.",
+      "type": "object",
+      "properties": {
+        "inviteId": {
+          "type": "string",
+          "description": "Deterministic invite document ID derived from normalized email."
+        },
+        "techId": {
+          "type": "string",
+          "description": "Internal RepairDekho fleet technician ID."
+        },
+        "emailLower": {
+          "type": "string",
+          "format": "email",
+          "description": "Lowercase Google account email authorized to claim Technician access."
+        },
+        "name": {
+          "type": "string",
+          "description": "Technician full name."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Technician contact phone number."
+        },
+        "specialty": {
+          "type": "string",
+          "description": "Hardware specialization."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Customer rating average."
+        },
+        "completedJobs": {
+          "type": "integer",
+          "description": "Total completed doorstep repairs."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "True when technician invite is active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["inviteId", "techId", "emailLower", "name", "phone", "specialty", "rating", "completedJobs", "isActive", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile, doorstep address, and synced accessory cart preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID owning this profile document."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Customer full name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Customer email from Google Sign-In."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Formatted 10-digit Indian mobile number."
+        },
+        "address": {
+          "type": "string",
+          "description": "Doorstep service address."
+        },
+        "city": {
+          "type": "string",
+          "description": "Selected service city."
+        },
+        "pincode": {
+          "type": "string",
+          "description": "6-digit doorstep service pincode."
+        },
+        "isOnboarded": {
+          "type": "boolean",
+          "description": "Whether customer profile & serviceability setup has completed."
+        },
+        "savedCartItemIds": {
+          "type": "array",
+          "description": "Bounded list of saved accessory cart item IDs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "displayName", "phone", "address", "city", "pincode", "isOnboarded", "createdAt", "updatedAt"]
+    },
+    "RepairBooking": {
+      "title": "RepairBooking",
+      "description": "Doorstep repair or accessory order owned by an authenticated customer.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer full name."
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "Primary customer contact phone."
+        },
+        "alternatePhone": {
+          "type": "string",
+          "description": "Optional alternate contact phone."
+        },
+        "address": {
+          "type": "string",
+          "description": "Doorstep service street address."
+        },
+        "landmark": {
+          "type": "string",
+          "description": "Optional nearby landmark."
+        },
+        "city": {
+          "type": "string",
+          "description": "Service city."
+        },
+        "deviceModelName": {
+          "type": "string",
+          "description": "Device model display name or accessory bundle summary."
+        },
+        "brandName": {
+          "type": "string",
+          "description": "Device brand name."
+        },
+        "issuesSummary": {
+          "type": "string",
+          "description": "Comma-separated repair issues or inspection label."
+        },
+        "issuesDetails": {
+          "type": "string",
+          "description": "Detailed per-issue notes and applied coupon metadata."
+        },
+        "customerNote": {
+          "type": "string",
+          "description": "Optional customer instructions."
+        },
+        "scheduledDate": {
+          "type": "string",
+          "description": "Doorstep appointment date label."
+        },
+        "timeSlot": {
+          "type": "string",
+          "description": "Doorstep appointment time window."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Scheduled", "Technician Assigned", "Out for Doorstep Visit", "Repair In Progress", "Completed & Tested", "Cancelled"],
+          "description": "Booking lifecycle status."
+        },
+        "isInspectionOnly": {
+          "type": "boolean",
+          "description": "True if doorstep inspection-only order."
+        },
+        "totalAmount": {
+          "type": "integer",
+          "description": "Final booking amount in INR."
+        },
+        "technicianName": {
+          "type": "string",
+          "description": "Assigned technician name."
+        },
+        "technicianPhone": {
+          "type": "string",
+          "description": "Assigned technician contact phone."
+        },
+        "technicianUid": {
+          "type": "string",
+          "description": "Assigned technician Firebase Auth UID."
+        },
+        "technicianNotes": {
+          "type": "string",
+          "description": "Technician diagnostic findings and spare parts replaced."
+        },
+        "proofPhotoUris": {
+          "type": "string",
+          "description": "Comma-separated URIs of inspection/repair proof photos."
+        },
+        "paymentCollectionStatus": {
+          "type": "string",
+          "enum": ["Pending", "Cash Collected (COD)", "UPI Collected", "Paid Online"],
+          "description": "Doorstep payment collection status."
+        },
+        "completionOtp": {
+          "type": "string",
+          "description": "4-digit handover completion OTP verified with customer."
+        },
+        "callCount": {
+          "type": "integer",
+          "description": "Admin/technician contact log count."
+        },
+        "lastContactNote": {
+          "type": "string",
+          "description": "Most recent admin contact note."
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Customer 1-5 star rating (0 if unrated)."
+        },
+        "cancellationReason": {
+          "type": "string",
+          "description": "Reason supplied on cancellation."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Pay After Service", "UPI Prepay"],
+          "description": "Customer chosen checkout payment option."
+        },
+        "paymentReference": {
+          "type": "string",
+          "description": "Optional UPI transaction reference ID."
+        },
+        "completedAtMillis": {
+          "type": "integer",
+          "description": "Epoch millis when booking was marked Completed & Tested."
+        },
+        "warrantyMonths": {
+          "type": "integer",
+          "description": "Warranty coverage duration in months for replaced parts."
+        },
+        "selectedAccessories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Structured list of customer selected accessories for the booking."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "customerName",
+        "customerPhone",
+        "address",
+        "city",
+        "deviceModelName",
+        "brandName",
+        "issuesSummary",
+        "scheduledDate",
+        "timeSlot",
+        "status",
+        "isInspectionOnly",
+        "totalAmount",
+        "technicianName",
+        "technicianPhone",
+        "callCount",
+        "rating",
+        "cancellationReason",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerReview": {
+      "title": "CustomerReview",
+      "description": "Verified repair review authored by an authenticated customer without exposing phone or street address PII.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Author UID matching request.auth.uid."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Reviewer display name."
+        },
+        "location": {
+          "type": "string",
+          "description": "Neighborhood / city hub label."
+        },
+        "deviceModelId": {
+          "type": "string",
+          "description": "Device model identifier."
+        },
+        "deviceModelName": {
+          "type": "string",
+          "description": "Device model display name."
+        },
+        "brandId": {
+          "type": "string",
+          "description": "Brand identifier."
+        },
+        "serviceId": {
+          "type": "string",
+          "description": "Service / issue identifier."
+        },
+        "serviceTitle": {
+          "type": "string",
+          "description": "Repaired service display title."
+        },
+        "rating": {
+          "type": "integer",
+          "description": "1 to 5 star rating."
+        },
+        "reviewText": {
+          "type": "string",
+          "description": "Customer review body."
+        },
+        "dateText": {
+          "type": "string",
+          "description": "Human-readable relative date label."
+        },
+        "isVerifiedDoorstep": {
+          "type": "boolean",
+          "description": "True when posted as verified doorstep service."
+        },
+        "turnaroundMinutes": {
+          "type": "integer",
+          "description": "Reported repair duration in minutes."
+        },
+        "helpfulCount": {
+          "type": "integer",
+          "description": "Helpful upvote counter."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "customerName",
+        "location",
+        "deviceModelId",
+        "deviceModelName",
+        "brandId",
+        "serviceId",
+        "serviceTitle",
+        "rating",
+        "reviewText",
+        "dateText",
+        "isVerifiedDoorstep",
+        "turnaroundMinutes",
+        "helpfulCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CatalogModel": {
+      "title": "CatalogModel",
+      "description": "Repairable device model catalog entry managed by admins.",
+      "type": "object",
+      "properties": {
+        "brandId": {
+          "type": "string",
+          "description": "Brand key (e.g. apple, samsung)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Device model display name."
+        },
+        "modelNumber": {
+          "type": "string",
+          "description": "Hardware model code."
+        },
+        "deviceType": {
+          "type": "string",
+          "enum": ["PHONE", "TABLET", "IPAD", "APPLE_WATCH"],
+          "description": "Device form factor category."
+        },
+        "startingPrice": {
+          "type": "integer",
+          "description": "Base repair starting price in INR."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether model is visible in customer catalog."
+        },
+        "lastUpdated": {
+          "type": "integer",
+          "description": "Client sync epoch millis."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["brandId", "name", "modelNumber", "deviceType", "startingPrice", "isActive", "lastUpdated", "createdAt", "updatedAt"]
+    },
+    "CatalogService": {
+      "title": "CatalogService",
+      "description": "Repair service catalog entry managed by admins.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Service title."
+        },
+        "description": {
+          "type": "string",
+          "description": "Service scope summary."
+        },
+        "cost": {
+          "type": "integer",
+          "description": "Service cost in INR."
+        },
+        "turnaroundMinutes": {
+          "type": "integer",
+          "description": "Estimated repair minutes."
+        },
+        "warrantyMonths": {
+          "type": "integer",
+          "description": "Warranty period in months."
+        },
+        "category": {
+          "type": "string",
+          "description": "Issue category identifier."
+        },
+        "tagText": {
+          "type": "string",
+          "description": "Short promotional badge."
+        },
+        "iconKey": {
+          "type": "string",
+          "description": "UI icon lookup key."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether service is active."
+        },
+        "lastUpdated": {
+          "type": "integer",
+          "description": "Client sync epoch millis."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["title", "description", "cost", "turnaroundMinutes", "warrantyMonths", "category", "tagText", "iconKey", "isActive", "lastUpdated", "createdAt", "updatedAt"]
+    },
+    "ServiceableArea": {
+      "title": "ServiceableArea",
+      "description": "Admin-approved doorstep service pincode zone.",
+      "type": "object",
+      "properties": {
+        "pincode": {
+          "type": "string",
+          "description": "6-digit Indian postal pincode."
+        },
+        "areaName": {
+          "type": "string",
+          "description": "Neighborhood / hub name."
+        },
+        "city": {
+          "type": "string",
+          "description": "City name."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "True when doorstep dispatch is enabled."
+        },
+        "minOrderValue": {
+          "type": "integer",
+          "description": "Minimum order value in INR."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["pincode", "areaName", "city", "isActive", "minOrderValue", "createdAt", "updatedAt"]
+    },
+    "DiscountCode": {
+      "title": "DiscountCode",
+      "description": "Promotional discount code managed by admins.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Uppercase coupon code."
+        },
+        "title": {
+          "type": "string",
+          "description": "Offer headline."
+        },
+        "description": {
+          "type": "string",
+          "description": "Offer eligibility terms."
+        },
+        "discountAmount": {
+          "type": "integer",
+          "description": "Flat discount amount or percentage value."
+        },
+        "discountType": {
+          "type": "string",
+          "enum": ["FLAT", "PERCENTAGE"],
+          "description": "Discount calculation mode."
+        },
+        "minOrderValue": {
+          "type": "integer",
+          "description": "Minimum order value required in INR."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "True when coupon can be redeemed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["code", "title", "description", "discountAmount", "discountType", "minOrderValue", "isActive", "createdAt", "updatedAt"]
+    },
+    "WarrantyClaim": {
+      "title": "WarrantyClaim",
+      "description": "Customer-submitted warranty claim linked to a completed RepairBooking and moderated by admins.",
+      "type": "object",
+      "properties": {
+        "claimId": {
+          "type": "string",
+          "description": "Unique warranty claim identifier."
+        },
+        "bookingId": {
+          "type": "string",
+          "description": "Completed repair booking ID covered under warranty."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Authenticated customer UID owning the booking and claim."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer full name."
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "Customer phone number."
+        },
+        "deviceModelName": {
+          "type": "string",
+          "description": "Device model display name."
+        },
+        "brandName": {
+          "type": "string",
+          "description": "Device brand name."
+        },
+        "issueDescription": {
+          "type": "string",
+          "description": "Description of recurring defect covered under warranty."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Submitted", "Under Review", "Approved - Tech Scheduled", "Resolved", "Rejected"],
+          "description": "Warranty claim resolution lifecycle state."
+        },
+        "resolutionNotes": {
+          "type": "string",
+          "description": "Admin review or replacement notes."
+        },
+        "createdAtMillis": {
+          "type": "integer",
+          "description": "Client creation epoch millis."
+        },
+        "updatedAtMillis": {
+          "type": "integer",
+          "description": "Client update epoch millis."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "claimId",
+        "bookingId",
+        "userId",
+        "customerName",
+        "customerPhone",
+        "deviceModelName",
+        "brandName",
+        "issueDescription",
+        "status",
+        "resolutionNotes",
+        "createdAtMillis",
+        "updatedAtMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CatalogBrand": {
+      "title": "CatalogBrand",
+      "description": "Device brand synced by admins for RepairDekho catalog.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "shortCode": { "type": "string" },
+        "brandColorHex": { "type": "integer" },
+        "textColorHex": { "type": "integer" },
+        "sortOrder": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "lastUpdated": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "shortCode", "brandColorHex", "textColorHex", "sortOrder", "isActive", "lastUpdated", "createdAt", "updatedAt"]
+    },
+    "CatalogDeviceService": {
+      "title": "CatalogDeviceService",
+      "description": "Per-model service rate and availability override synced by admins.",
+      "type": "object",
+      "properties": {
+        "deviceModelId": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "serviceTitle": { "type": "string" },
+        "serviceSubtitle": { "type": "string" },
+        "tagText": { "type": "string" },
+        "warrantyText": { "type": "string" },
+        "cost": { "type": "integer" },
+        "turnaroundMinutes": { "type": "integer" },
+        "iconKey": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "lastUpdated": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["deviceModelId", "serviceId", "serviceTitle", "serviceSubtitle", "tagText", "warrantyText", "cost", "turnaroundMinutes", "iconKey", "isActive", "lastUpdated", "createdAt", "updatedAt"]
+    },
+    "BookingProofPhoto": {
+      "title": "BookingProofPhoto",
+      "description": "Compressed verification proof image attached by assigned technician or admin for cross-device viewing.",
+      "type": "object",
+      "properties": {
+        "photoId": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "userId": { "type": "string" },
+        "technicianUid": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "imageBase64": { "type": "string" },
+        "capturedAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["photoId", "bookingId", "userId", "mimeType", "imageBase64", "capturedAtMillis", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Trusted administrator allowlist documents."
+    },
+    "/technicians/{uid}": {
+      "schema": { "$ref": "#/entities/TechnicianUser" },
+      "description": "Authorized field technician accounts."
+    },
+    "/technician_invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/TechnicianInvite" },
+      "description": "Admin-created email invites allowing field technicians to claim access with their work Gmail."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile, doorstep address, and saved accessory cart."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/RepairBooking" },
+      "description": "Repair and accessory doorstep bookings scoped by customer userId."
+    },
+    "/bookings/{bookingId}/proof_photos/{photoId}": {
+      "schema": { "$ref": "#/entities/BookingProofPhoto" },
+      "description": "Compressed verification photos uploaded by assigned technicians for cross-device customer and admin viewing."
+    },
+    "/warranty_claims/{claimId}": {
+      "schema": { "$ref": "#/entities/WarrantyClaim" },
+      "description": "Trackable warranty claims linked to completed repair bookings."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/CustomerReview" },
+      "description": "Verified doorstep repair customer reviews."
+    },
+    "/catalog_brands/{brandId}": {
+      "schema": { "$ref": "#/entities/CatalogBrand" },
+      "description": "Remote brand catalog synchronized by admins."
+    },
+    "/catalog_models/{modelId}": {
+      "schema": { "$ref": "#/entities/CatalogModel" },
+      "description": "Remote device model catalog synchronized by admins."
+    },
+    "/catalog_services/{serviceId}": {
+      "schema": { "$ref": "#/entities/CatalogService" },
+      "description": "Remote repair service catalog synchronized by admins."
+    },
+    "/catalog_device_services/{dsId}": {
+      "schema": { "$ref": "#/entities/CatalogDeviceService" },
+      "description": "Per-model service rate and availability overrides synchronized by admins."
+    },
+    "/serviceable_areas/{pincode}": {
+      "schema": { "$ref": "#/entities/ServiceableArea" },
+      "description": "Approved service pincodes managed by admins."
+    },
+    "/discount_codes/{code}": {
+      "schema": { "$ref": "#/entities/DiscountCode" },
+      "description": "Promotional discount codes managed by admins."
+    }
+  }
+}

@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 1020" width="1360" height="1020" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrDash" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrRed" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1360" height="1020" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1360" height="82" fill="#0F172A"/>
+  <text x="32" y="36" fill="#FFFFFF" font-size="22" font-weight="bold">RepairDekho — Database Architecture &amp; Storage ERD (Room v8)</text>
+  <text x="32" y="60" fill="#94A3B8" font-size="13">9 SQLite Tables ("repairdekho_database") | Zero ForeignKey Constraints | Redundant Service Tables | In-Memory Non-Persisted Data</text>
+
+  <!-- Legend -->
+  <rect x="32" y="96" width="1296" height="40" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="50" y="108" width="14" height="14" rx="2" fill="#16A34A"/>
+  <text x="72" y="120" fill="#1E293B" font-size="12" font-weight="bold">Room SQLite Table (Active)</text>
+  <rect x="275" y="108" width="14" height="14" rx="2" fill="#D97706"/>
+  <text x="297" y="120" fill="#1E293B" font-size="12" font-weight="bold">Redundant / Overlapping Table</text>
+  <rect x="520" y="108" width="14" height="14" rx="2" fill="#DC2626"/>
+  <text x="542" y="120" fill="#1E293B" font-size="12" font-weight="bold">Missing @ForeignKey (Logical String Match Only)</text>
+  <rect x="875" y="108" width="14" height="14" rx="2" fill="#475569"/>
+  <text x="897" y="120" fill="#1E293B" font-size="12" font-weight="bold">Hardcoded / In-Memory Only (Not in DB)</text>
+
+  <!-- 1. repair_bookings -->
+  <rect x="32" y="156" width="320" height="276" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <rect x="32" y="156" width="320" height="32" rx="10" fill="#16A34A"/>
+  <text x="46" y="177" fill="#FFFFFF" font-size="13" font-weight="bold">1. repair_bookings (BookingEntity)</text>
+  <text x="46" y="206" fill="#0F172A" font-size="11.5" font-weight="bold">PK  bookingId : String</text>
+  <text x="46" y="224" fill="#334155" font-size="11">customerName, customerPhone : String</text>
+  <text x="46" y="240" fill="#334155" font-size="11">address, city, landmark, alternatePhone : String</text>
+  <text x="46" y="256" fill="#D97706" font-size="11">brandName, deviceModelName : String (No FK!)</text>
+  <text x="46" y="272" fill="#D97706" font-size="11">issuesSummary, issuesDetails, customerNote : String</text>
+  <text x="46" y="288" fill="#334155" font-size="11">scheduledDate, timeSlot, status : String</text>
+  <text x="46" y="304" fill="#334155" font-size="11">isInspectionOnly : Boolean | totalAmount : Int</text>
+  <text x="46" y="320" fill="#334155" font-size="11">technicianName, technicianPhone : String | rating : Int</text>
+  <text x="46" y="336" fill="#334155" font-size="11">cancellationReason : String | bookingTimestamp : Long</text>
+  <text x="46" y="352" fill="#334155" font-size="11">callCount : Int | lastContactNote : String</text>
+  <rect x="44" y="366" width="296" height="54" rx="6" fill="#FEE2E2" stroke="#DC2626"/>
+  <text x="52" y="384" fill="#991B1B" font-size="10.5" font-weight="bold">BUGS: technicianPhone NOT stored in Room!</text>
+  <text x="52" y="400" fill="#991B1B" font-size="10.5">No customerId FK, no deviceModelId FK, no coupon col.</text>
+  <text x="52" y="414" fill="#991B1B" font-size="10.5">issuesSummary uses " | " string join (lossy)</text>
+
+  <!-- 2. user_preferences -->
+  <rect x="32" y="454" width="320" height="180" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <rect x="32" y="454" width="320" height="32" rx="10" fill="#16A34A"/>
+  <text x="46" y="475" fill="#FFFFFF" font-size="13" font-weight="bold">2. user_preferences (UserPreferenceEntity)</text>
+  <text x="46" y="504" fill="#0F172A" font-size="11.5" font-weight="bold">PK  id : Int = 1 (Single-Row User Table)</text>
+  <text x="46" y="522" fill="#334155" font-size="11">lastSelectedCategory, lastSelectedBrandId : String</text>
+  <text x="46" y="538" fill="#334155" font-size="11">lastSelectedModelId : String</text>
+  <text x="46" y="554" fill="#334155" font-size="11">savedName, savedPhone, savedAddress : String</text>
+  <text x="46" y="570" fill="#334155" font-size="11">savedCity, savedPincode : String</text>
+  <text x="46" y="586" fill="#334155" font-size="11">hasCompletedOnboarding : Boolean</text>
+  <rect x="44" y="598" width="296" height="26" rx="5" fill="#FEF3C7" stroke="#D97706"/>
+  <text x="52" y="615" fill="#92400E" font-size="10.5">Single-user device row; no multi-account/authId</text>
+
+  <!-- 3. serviceable_areas -->
+  <rect x="32" y="656" width="320" height="156" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <rect x="32" y="656" width="320" height="32" rx="10" fill="#16A34A"/>
+  <text x="46" y="677" fill="#FFFFFF" font-size="13" font-weight="bold">3. serviceable_areas (ServiceableAreaEntity)</text>
+  <text x="46" y="706" fill="#0F172A" font-size="11.5" font-weight="bold">PK  pincode : String (e.g. "201301")</text>
+  <text x="46" y="724" fill="#334155" font-size="11">areaName : String | city : String</text>
+  <text x="46" y="740" fill="#334155" font-size="11">isActive : Boolean | minOrderValue : Int</text>
+  <text x="46" y="756" fill="#334155" font-size="11">createdAt : Long</text>
+  <text x="46" y="780" fill="#166534" font-size="10.5">Admin toggles sync instantly to Customer Step 4</text>
+  <text x="46" y="796" fill="#166534" font-size="10.5">Default seed: 6 Delhi-NCR pincodes</text>
+
+  <!-- 4. device_models -->
+  <rect x="404" y="156" width="310" height="206" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <rect x="404" y="156" width="310" height="32" rx="10" fill="#16A34A"/>
+  <text x="418" y="177" fill="#FFFFFF" font-size="13" font-weight="bold">4. device_models (DeviceModelEntity)</text>
+  <text x="418" y="206" fill="#0F172A" font-size="11.5" font-weight="bold">PK  id : String (e.g. "m_ip15p")</text>
+  <text x="418" y="224" fill="#D97706" font-size="11">brandId : String (Ref to hardcoded brands)</text>
+  <text x="418" y="240" fill="#334155" font-size="11">name, modelNumber, deviceType : String</text>
+  <text x="418" y="256" fill="#334155" font-size="11">startingPrice : Int | isActive : Boolean</text>
+  <text x="418" y="272" fill="#334155" font-size="11">lastUpdated : Long | createdAt : Long</text>
+  <rect x="416" y="290" width="286" height="58" rx="6" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="424" y="308" fill="#1E40AF" font-size="10.5" font-weight="bold">Synced in FirebaseSyncRepository</text>
+  <text x="424" y="324" fill="#1E40AF" font-size="10.5">Collection name: "catalog_models"</text>
+  <text x="424" y="340" fill="#DC2626" font-size="10.5">(Uses In-Memory fallback when offline)</text>
+
+  <!-- 5, 6, 7. OVERLAPPING SERVICE TABLES -->
+  <rect x="394" y="384" width="600" height="266" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="412" y="410" fill="#92400E" font-size="13.5" font-weight="bold">REDUNDANCY ALERT: 3 Overlapping Repair Service Tables</text>
+
+  <!-- 5. repair_issues -->
+  <rect x="410" y="424" width="180" height="210" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <rect x="410" y="424" width="180" height="28" rx="8" fill="#D97706"/>
+  <text x="420" y="443" fill="#FFFFFF" font-size="12" font-weight="bold">5. repair_issues</text>
+  <text x="420" y="468" fill="#0F172A" font-size="11" font-weight="bold">PK id : String</text>
+  <text x="420" y="485" fill="#334155" font-size="10.5">title, subtitle : String</text>
+  <text x="420" y="501" fill="#334155" font-size="10.5">tagText, warrantyText</text>
+  <text x="420" y="517" fill="#334155" font-size="10.5">estimatedCost : Int</text>
+  <text x="420" y="533" fill="#334155" font-size="10.5">turnaroundMinutes : Int</text>
+  <text x="420" y="549" fill="#334155" font-size="10.5">iconKey, isActive</text>
+  <text x="420" y="574" fill="#166534" font-size="10" font-weight="bold">Primary table read by</text>
+  <text x="420" y="589" fill="#166534" font-size="10">Home &amp; Booking Wizard</text>
+
+  <!-- 6. repair_services -->
+  <rect x="604" y="424" width="180" height="210" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <rect x="604" y="424" width="180" height="28" rx="8" fill="#D97706"/>
+  <text x="614" y="443" fill="#FFFFFF" font-size="12" font-weight="bold">6. repair_services</text>
+  <text x="614" y="468" fill="#0F172A" font-size="11" font-weight="bold">PK id : String</text>
+  <text x="614" y="485" fill="#334155" font-size="10.5">title, description</text>
+  <text x="614" y="501" fill="#334155" font-size="10.5">cost, turnaroundMinutes</text>
+  <text x="614" y="517" fill="#334155" font-size="10.5">warrantyMonths : Int</text>
+  <text x="614" y="533" fill="#334155" font-size="10.5">category, tagText</text>
+  <text x="614" y="549" fill="#334155" font-size="10.5">iconKey, lastUpdated</text>
+  <text x="614" y="574" fill="#9A3412" font-size="10" font-weight="bold">Duplicate rate table</text>
+  <text x="614" y="589" fill="#9A3412" font-size="10">for FirebaseSyncRepo</text>
+  <text x="614" y="604" fill="#9A3412" font-size="10">(catalog_services)</text>
+
+  <!-- 7. device_services -->
+  <rect x="798" y="424" width="182" height="210" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <rect x="798" y="424" width="182" height="28" rx="8" fill="#D97706"/>
+  <text x="808" y="443" fill="#FFFFFF" font-size="12" font-weight="bold">7. device_services</text>
+  <text x="808" y="468" fill="#0F172A" font-size="11" font-weight="bold">PK id : String</text>
+  <text x="808" y="485" fill="#D97706" font-size="10.5">deviceModelId, serviceId</text>
+  <text x="808" y="501" fill="#2563EB" font-size="10">UNIQUE INDEX (model,srv)</text>
+  <text x="808" y="517" fill="#334155" font-size="10.5">serviceTitle, cost : Int</text>
+  <text x="808" y="533" fill="#334155" font-size="10.5">warrantyText, isActive</text>
+  <text x="808" y="568" fill="#DC2626" font-size="10" font-weight="bold">SYNC GAP:</text>
+  <text x="808" y="583" fill="#DC2626" font-size="10">Editing repair_issues price</text>
+  <text x="808" y="598" fill="#DC2626" font-size="10">does NOT update this table</text>
+
+  <!-- 8. discount_codes -->
+  <rect x="404" y="672" width="286" height="140" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <rect x="404" y="672" width="286" height="32" rx="10" fill="#16A34A"/>
+  <text x="418" y="693" fill="#FFFFFF" font-size="13" font-weight="bold">8. discount_codes (DiscountCodeEntity)</text>
+  <text x="418" y="720" fill="#0F172A" font-size="11.5" font-weight="bold">PK  code : String (e.g. "REPAIR200")</text>
+  <text x="418" y="738" fill="#334155" font-size="11">title, description, discountType : String</text>
+  <text x="418" y="754" fill="#334155" font-size="11">discountAmount : Int | minOrderValue : Int</text>
+  <text x="418" y="770" fill="#334155" font-size="11">isActive : Boolean | createdAt : Long</text>
+  <text x="418" y="792" fill="#166534" font-size="10.5">Active codes synced to checkout Step 5</text>
+
+  <!-- 9. customer_reviews -->
+  <rect x="708" y="672" width="286" height="176" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <rect x="708" y="672" width="286" height="32" rx="10" fill="#16A34A"/>
+  <text x="722" y="693" fill="#FFFFFF" font-size="13" font-weight="bold">9. customer_reviews (ReviewEntity)</text>
+  <text x="722" y="720" fill="#0F172A" font-size="11.5" font-weight="bold">PK  id : String (UUID / rev_*)</text>
+  <text x="722" y="738" fill="#334155" font-size="11">customerName, location : String</text>
+  <text x="722" y="754" fill="#D97706" font-size="11">deviceModelId, brandId, serviceId : String</text>
+  <text x="722" y="770" fill="#334155" font-size="11">deviceModelName, serviceTitle : String</text>
+  <text x="722" y="786" fill="#334155" font-size="11">rating : Int | reviewText, dateText : String</text>
+  <text x="722" y="802" fill="#334155" font-size="11">isVerifiedDoorstep : Boolean | helpfulCount : Int</text>
+  <rect x="720" y="814" width="262" height="24" rx="5" fill="#FEF3C7" stroke="#D97706"/>
+  <text x="728" y="830" fill="#92400E" font-size="10">Home review modal hardcodes serviceId="issue_screen"</text>
+
+  <!-- HARDCODED & IN-MEMORY COLUMN (RIGHT SIDE) -->
+  <rect x="1024" y="156" width="304" height="692" rx="12" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <rect x="1024" y="156" width="304" height="36" rx="12" fill="#475569"/>
+  <text x="1040" y="179" fill="#FFFFFF" font-size="13.5" font-weight="bold">NOT IN DATABASE (Hardcoded / Memory)</text>
+
+  <rect x="1042" y="210" width="268" height="106" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="1056" y="232" fill="#0F172A" font-size="12.5" font-weight="bold">Hardcoded Brands (8 Items)</text>
+  <text x="1056" y="252" fill="#334155" font-size="11">Apple, Samsung, OnePlus, Xiaomi,</text>
+  <text x="1056" y="268" fill="#334155" font-size="11">Vivo, Oppo, Realme, Google</text>
+  <text x="1056" y="292" fill="#DC2626" font-size="10.5">Cannot be added/edited in Admin Panel</text>
+
+  <rect x="1042" y="330" width="268" height="106" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="1056" y="352" fill="#0F172A" font-size="12.5" font-weight="bold">Hardcoded Technicians (4 Items)</text>
+  <text x="1056" y="372" fill="#334155" font-size="11">Arjun Mehta, Vikram Rathore,</text>
+  <text x="1056" y="388" fill="#334155" font-size="11">Sandeep Verma, Rohit Sharma</text>
+  <text x="1056" y="412" fill="#DC2626" font-size="10.5">No technicians Room table or CRUD</text>
+
+  <rect x="1042" y="450" width="268" height="114" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="1056" y="472" fill="#0F172A" font-size="12.5" font-weight="bold">Hardcoded Accessories (5 Items)</text>
+  <text x="1056" y="492" fill="#334155" font-size="11">+ In-Memory cartItemIds: Set&lt;String&gt;</text>
+  <text x="1056" y="512" fill="#DC2626" font-size="10.5">Cart wiped on app restart;</text>
+  <text x="1056" y="528" fill="#DC2626" font-size="10.5">No Cart Checkout or Order flow</text>
+
+  <rect x="1042" y="578" width="268" height="122" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="1056" y="600" fill="#0F172A" font-size="12.5" font-weight="bold">Hardcoded Wiki / AI SEO Snippets</text>
+  <text x="1056" y="620" fill="#334155" font-size="11">RepairRepository.getWikiInfoForModel()</text>
+  <text x="1056" y="638" fill="#334155" font-size="11">3 static branches: Apple, Samsung, Else</text>
+  <text x="1056" y="656" fill="#334155" font-size="11">Fake stats: 4.9f rating, 3840 count</text>
+  <text x="1056" y="676" fill="#DC2626" font-size="10.5">Not stored in DB; zero web/SEO HTML</text>
+
+  <rect x="1042" y="714" width="268" height="116" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="1056" y="736" fill="#0F172A" font-size="12.5" font-weight="bold">Transient In-Memory States</text>
+  <text x="1056" y="756" fill="#334155" font-size="11">• InMemoryFirebaseRemoteCatalogSource</text>
+  <text x="1056" y="774" fill="#334155" font-size="11">• isLocationPermissionGranted</text>
+  <text x="1056" y="792" fill="#334155" font-size="11">• isNotificationPermissionGranted</text>
+  <text x="1056" y="810" fill="#334155" font-size="11">• customerPincode (fallback "201301")</text>
+
+  <!-- Logical Dashed Relationship Lines -->
+  <path d="M 352 250 L 402 220" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5,4" fill="none" marker-end="url(#arrDash)"/>
+  <path d="M 714 230 L 840 422" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5,4" fill="none" marker-end="url(#arrDash)"/>
+  <path d="M 590 500 L 796 500" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5,4" fill="none" marker-end="url(#arrDash)"/>
+  <path d="M 708 750 L 580 364" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5,4" fill="none" marker-end="url(#arrDash)"/>
+  <path d="M 352 380 L 402 720" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="4,4" fill="none" marker-end="url(#arrRed)"/>
+
+  <!-- Bottom Note Bar -->
+  <rect x="32" y="876" width="1296" height="116" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="52" y="904" fill="#991B1B" font-size="14" font-weight="bold">Critical Database Findings Summary</text>
+  <text x="52" y="928" fill="#7F1D1D" font-size="12">1. No Cloud Database Connected: Firestore calls fall back to a temporary RAM map because google-services.json &amp; INTERNET permission are missing.</text>
+  <text x="52" y="950" fill="#7F1D1D" font-size="12">2. Zero Relational Integrity: Bookings, Reviews, and DeviceServices use plain text strings with no @ForeignKey cascade rules.</text>
+  <text x="52" y="972" fill="#7F1D1D" font-size="12">3. Destructive Upgrades Enabled: .fallbackToDestructiveMigration() + exportSchema=false risks wiping all customer bookings on any schema bump.</text>
+</svg>

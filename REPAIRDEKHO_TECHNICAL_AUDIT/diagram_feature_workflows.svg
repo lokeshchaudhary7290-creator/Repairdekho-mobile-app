@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 960" width="1320" height="960" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrDark" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#334155"/>
+    </marker>
+    <marker id="arrRed" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1320" height="960" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1320" height="80" fill="#0F172A"/>
+  <text x="32" y="36" fill="#FFFFFF" font-size="22" font-weight="bold">RepairDekho — All 12 Core Business Workflows (Status &amp; Verification)</text>
+  <text x="32" y="60" fill="#94A3B8" font-size="13">End-to-End Traceability Across Customer App, Admin Panel, Technician App &amp; Backend</text>
+
+  <!-- Flow 1 -->
+  <rect x="32" y="100" width="616" height="126" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+  <text x="48" y="124" fill="#92400E" font-size="13.5" font-weight="bold">1. Customer Registration / Login (PARTIAL / MOCK)</text>
+  <text x="48" y="146" fill="#334155" font-size="11.5">OnboardingGateScreen -> Name + Phone + Mock OTP ("4821") -> Complete</text>
+  <text x="48" y="166" fill="#334155" font-size="11.5">Executes: RepairViewModel.completeOnboarding() -> UserPreferenceDao</text>
+  <text x="48" y="186" fill="#DC2626" font-size="11.5" font-weight="bold">Gap: No OTP check; no Firebase Auth; LocationHelper fakes "201301"</text>
+  <text x="48" y="206" fill="#475569" font-size="11">Data stored: user_preferences row id=1 (single local profile)</text>
+
+  <!-- Flow 2 -->
+  <rect x="672" y="100" width="616" height="126" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+  <text x="688" y="124" fill="#065F46" font-size="13.5" font-weight="bold">2. Device &amp; Model Selection (IMPLEMENTED LOCALLY)</text>
+  <text x="688" y="146" fill="#334155" font-size="11.5">HomeScreen / DeviceBrandModelBottomSheet / Wizard Step 1-2</text>
+  <text x="688" y="166" fill="#334155" font-size="11.5">Executes: selectBrand() + selectModel() + getFilteredModels()</text>
+  <text x="688" y="186" fill="#166534" font-size="11.5">Cross-brand S/N search works; persists last brand/model in Room</text>
+  <text x="688" y="206" fill="#D97706" font-size="11">Limitation: 8 Brands hardcoded in RAM; models come from Room</text>
+
+  <!-- Flow 3 -->
+  <rect x="32" y="242" width="616" height="126" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+  <text x="48" y="266" fill="#92400E" font-size="13.5" font-weight="bold">3. Repair Selection &amp; Price Calculation (PARTIAL / MISMATCH)</text>
+  <text x="48" y="288" fill="#334155" font-size="11.5">ProblemChecklistSection / Wizard Step 3 -> Select Issues or Checkup (Rs.149)</text>
+  <text x="48" y="308" fill="#334155" font-size="11.5">Executes: getCalibratedIssueCost(issue, model) -> Applies model tier factor</text>
+  <text x="48" y="328" fill="#DC2626" font-size="11.5" font-weight="bold">Bug: Wizard Step 5 item list &amp; Minimized Bar show uncalibrated base cost!</text>
+  <text x="48" y="348" fill="#475569" font-size="11">Reads repair_issues table; ignores per-model device_services prices</text>
+
+  <!-- Flow 4 -->
+  <rect x="672" y="242" width="616" height="126" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+  <text x="688" y="266" fill="#065F46" font-size="13.5" font-weight="bold">4. Booking Creation (IMPLEMENTED LOCALLY)</text>
+  <text x="688" y="288" fill="#334155" font-size="11.5">MultiStepBookingSheet Step 4-5 -> Address, Pincode Check, Coupon, Confirm</text>
+  <text x="688" y="308" fill="#334155" font-size="11.5">Executes: confirmWizardBooking() -> RepairRepository.createBooking()</text>
+  <text x="688" y="328" fill="#166534" font-size="11.5">Generates "RD-XXXX" ID; validates pincode against serviceable_areas</text>
+  <text x="688" y="348" fill="#D97706" font-size="11">Minor Bug: Fallback date "Tomorrow (Oct 23)" hardcoded in ViewModel</text>
+
+  <!-- Flow 5 -->
+  <rect x="32" y="384" width="616" height="126" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+  <text x="48" y="408" fill="#92400E" font-size="13.5" font-weight="bold">5. Booking Submission to Backend (LOCAL ONLY / NO CLOUD)</text>
+  <text x="48" y="430" fill="#334155" font-size="11.5">Trigger: confirmWizardBooking() -> IO Coroutine bookingDao.insertBooking()</text>
+  <text x="48" y="450" fill="#DC2626" font-size="11.5" font-weight="bold">Broken: ZERO API call, ZERO Firestore booking push, ZERO notifications</text>
+  <text x="48" y="470" fill="#475569" font-size="11">Stored: Local SQLite repair_bookings on customer's phone ONLY</text>
+  <text x="48" y="490" fill="#475569" font-size="11">Consumer: Same-device AdminActivity via shared Room DB</text>
+
+  <!-- Flow 6 -->
+  <rect x="672" y="384" width="616" height="126" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+  <text x="688" y="408" fill="#92400E" font-size="13.5" font-weight="bold">6. Admin Receiving a Booking (SAME-DEVICE ONLY)</text>
+  <text x="688" y="430" fill="#334155" font-size="11.5">AdminActivity -> AdminPanelScreen Tab 1 (Orders) + Order Detail View</text>
+  <text x="688" y="450" fill="#334155" font-size="11.5">Reads: AdminPanelViewModel.bookings Flow from Room bookingDao</text>
+  <text x="688" y="470" fill="#166534" font-size="11.5">Works instantly on same device (search, status filter, Call/WA logging)</text>
+  <text x="688" y="490" fill="#DC2626" font-size="11.5">Fail: Separate admin phone/PC cannot receive customer bookings</text>
+
+  <!-- Flow 7 -->
+  <rect x="32" y="526" width="616" height="126" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+  <text x="48" y="550" fill="#92400E" font-size="13.5" font-weight="bold">7. Admin Assigning a Technician (PARTIAL / DB BUG)</text>
+  <text x="48" y="572" fill="#334155" font-size="11.5">Admin Orders -> "Assign / Change" -> TechnicianSelectModal -> 4 static techs</text>
+  <text x="48" y="592" fill="#334155" font-size="11.5">Executes: AdminPanelViewModel.assignTechnician() -> updateBookingStatus()</text>
+  <text x="48" y="612" fill="#DC2626" font-size="11.5" font-weight="bold">Bug: BookingDao saves technicianName, NOT technicianPhone (resets on reload)</text>
+  <text x="48" y="632" fill="#475569" font-size="11">Does NOT notify technician via app, SMS, or push</text>
+
+  <!-- Flow 8 -->
+  <rect x="672" y="526" width="616" height="126" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="688" y="550" fill="#991B1B" font-size="13.5" font-weight="bold">8. Technician Receiving Assignment (MISSING / NOT IMPLEMENTED)</text>
+  <text x="688" y="572" fill="#7F1D1D" font-size="11.5">No Technician App, no Login, no Assigned Jobs queue exists in codebase.</text>
+  <text x="688" y="592" fill="#7F1D1D" font-size="11.5">Workaround in code: Admin clicks "Call" on Tab 2 (Fleet) -> Android Dialer.</text>
+  <text x="688" y="612" fill="#991B1B" font-size="11.5" font-weight="bold">Status: NOT IMPLEMENTED</text>
+
+  <!-- Flow 9 -->
+  <rect x="32" y="668" width="616" height="126" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="48" y="692" fill="#991B1B" font-size="13.5" font-weight="bold">9. Technician Updating Job Status (MISSING / NOT IMPLEMENTED)</text>
+  <text x="48" y="714" fill="#7F1D1D" font-size="11.5">Technicians cannot update job status, upload doorstep photos/videos, or</text>
+  <text x="48" y="734" fill="#7F1D1D" font-size="11.5">mark cash collected. Admin must manually update status in Tab 1 Orders.</text>
+  <text x="48" y="754" fill="#991B1B" font-size="11.5" font-weight="bold">Status: NOT IMPLEMENTED</text>
+
+  <!-- Flow 10 -->
+  <rect x="672" y="668" width="616" height="126" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+  <text x="688" y="692" fill="#065F46" font-size="13.5" font-weight="bold">10. Customer Tracking Repair (IMPLEMENTED LOCALLY)</text>
+  <text x="688" y="714" fill="#334155" font-size="11.5">MyRepairsScreen -> Observes repository.bookings StateFlow (4-Stage Timeline)</text>
+  <text x="688" y="734" fill="#334155" font-size="11.5">Shows status (Scheduled -> Assigned -> On The Way -> Completed), Call/WA</text>
+  <text x="688" y="754" fill="#166534" font-size="11.5">Same-device Admin updates reflect live; cross-device tracking impossible</text>
+  <text x="688" y="774" fill="#475569" font-size="11">Includes Cancel Order + Reason &amp; 1-5 Star Rating persistence</text>
+
+  <!-- Flow 11 -->
+  <rect x="32" y="810" width="616" height="126" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+  <text x="48" y="834" fill="#92400E" font-size="13.5" font-weight="bold">11. Payment &amp; Invoice Generation (PARTIAL / NO GATEWAY)</text>
+  <text x="48" y="856" fill="#334155" font-size="11.5">Payment: "Pay After Repair / Doorstep COD" text only — zero Razorpay/UPI SDK</text>
+  <text x="48" y="876" fill="#334155" font-size="11.5">Invoice: MyRepairsScreen -> InvoiceWarrantyDialog ("INV-&lt;bookingId&gt;")</text>
+  <text x="48" y="896" fill="#DC2626" font-size="11.5" font-weight="bold">Gap: UI popup only — no PDF export, share, GST breakup, or payment status</text>
+
+  <!-- Flow 12 -->
+  <rect x="672" y="810" width="616" height="126" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+  <text x="688" y="834" fill="#92400E" font-size="13.5" font-weight="bold">12. Warranty Creation &amp; Claims (UI DISPLAY ONLY / NO CLAIM FLOW)</text>
+  <text x="688" y="856" fill="#334155" font-size="11.5">Warranty text copied from service ("6 Months Warranty") into Invoice dialog</text>
+  <text x="688" y="876" fill="#334155" font-size="11.5">ProfileScreen -> Warranty Policy opens static AlertDialog; support uses tel:/WA</text>
+  <text x="688" y="896" fill="#DC2626" font-size="11.5" font-weight="bold">Gap: No warranty table, expiry date tracking, or claim ticket submission</text>
+</svg>

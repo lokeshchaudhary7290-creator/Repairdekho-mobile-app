@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 920" width="1280" height="920" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arrowGray" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="920" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1280" height="82" fill="#0F172A"/>
+  <text x="32" y="36" fill="#FFFFFF" font-size="22" font-weight="bold">RepairDekho — Actual System Architecture Diagram</text>
+  <text x="32" y="62" fill="#94A3B8" font-size="13">Single Android APK (com.aistudio.repairdekho.nvkxyz) | Kotlin + Jetpack Compose + Local Room SQLite v8 | Read-Only Audit</text>
+
+  <!-- Legend -->
+  <rect x="32" y="96" width="1216" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <circle cx="58" cy="118" r="7" fill="#16A34A"/>
+  <text x="72" y="123" fill="#1E293B" font-size="12" font-weight="bold">Active / Working Locally</text>
+  <circle cx="268" cy="118" r="7" fill="#D97706"/>
+  <text x="282" y="123" fill="#1E293B" font-size="12" font-weight="bold">Partial / Local Fallback Only</text>
+  <circle cx="515" cy="118" r="7" fill="#DC2626"/>
+  <text x="529" y="123" fill="#1E293B" font-size="12" font-weight="bold">Missing / Broken / Security Risk</text>
+  <circle cx="790" cy="118" r="7" fill="#64748B"/>
+  <text x="804" y="123" fill="#1E293B" font-size="12" font-weight="bold">Imported in Gradle but Unused in Code</text>
+
+  <!-- Outer APK Container -->
+  <rect x="32" y="156" width="840" height="736" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <rect x="32" y="156" width="840" height="36" rx="14" fill="#1E293B"/>
+  <text x="50" y="179" fill="#FFFFFF" font-size="14" font-weight="bold">ANDROID DEVICE — Single Installed APK (Min SDK 24 / Target SDK 36)</text>
+
+  <!-- Customer Entry & UI -->
+  <rect x="54" y="210" width="380" height="190" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="70" y="234" fill="#1E3A8A" font-size="14" font-weight="bold">1. Customer App (.MainActivity — Exported Launcher)</text>
+  <text x="70" y="254" fill="#334155" font-size="11.5">• OnboardingGateScreen (Mock OTP "4821", no verification)</text>
+  <text x="70" y="272" fill="#334155" font-size="11.5">• 4 Tabs: Home, My Repairs, Accessories, Profile</text>
+  <text x="70" y="290" fill="#334155" font-size="11.5">• 5-Step MultiStepBookingSheet + MinimizedBookingBar</text>
+  <text x="70" y="308" fill="#334155" font-size="11.5">• Reviews Carousel, Wiki/AI Text Card, Invoice/Warranty Modal</text>
+  <rect x="70" y="324" width="346" height="30" rx="6" fill="#DBEAFE" stroke="#3B82F6"/>
+  <text x="82" y="343" fill="#1E40AF" font-size="11.5" font-weight="bold">ViewModel: RepairViewModel (StateFlow + ViewState)</text>
+  <rect x="70" y="362" width="346" height="26" rx="6" fill="#FEE2E2" stroke="#DC2626"/>
+  <text x="82" y="379" fill="#991B1B" font-size="11" font-weight="bold">RISK: Direct button launches AdminActivity with ZERO login</text>
+
+  <!-- Admin Entry & UI -->
+  <rect x="466" y="210" width="384" height="190" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="482" y="234" fill="#9A3412" font-size="14" font-weight="bold">2. Admin Suite (.AdminActivity — Exported Launcher)</text>
+  <text x="482" y="254" fill="#334155" font-size="11.5">• 5 Tabs: Zones, Orders, Fleet (Roster), Catalog, Reviews</text>
+  <text x="482" y="272" fill="#334155" font-size="11.5">• AdminOrderDetailDetailView &amp; CustomerProfileDossierDialog</text>
+  <text x="482" y="290" fill="#334155" font-size="11.5">• AdminCatalogScreen &amp; AdminAddCatalogEntityScreen</text>
+  <text x="482" y="308" fill="#334155" font-size="11.5">• Coupons CRUD, Pincode Zone toggles, Review deletion</text>
+  <rect x="482" y="324" width="352" height="30" rx="6" fill="#FFEDD5" stroke="#F97316"/>
+  <text x="494" y="343" fill="#9A3412" font-size="11.5" font-weight="bold">ViewModel: AdminPanelViewModel (SharingStarted.Eagerly)</text>
+  <rect x="482" y="362" width="352" height="26" rx="6" fill="#FEE2E2" stroke="#DC2626"/>
+  <text x="494" y="379" fill="#991B1B" font-size="11" font-weight="bold">RISK: Publicly exported in Manifest + No Admin Auth/RBAC</text>
+
+  <!-- Dual Repository Warning Box -->
+  <rect x="54" y="426" width="380" height="86" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+  <text x="70" y="448" fill="#92400E" font-size="13" font-weight="bold">RepairRepository Instance A (Customer)</text>
+  <text x="70" y="466" fill="#78350F" font-size="11">• In-memory: cartItemIds, brands, techs, accessories</text>
+  <text x="70" y="482" fill="#78350F" font-size="11">• In-memory: locationPermission, notificationPermission</text>
+  <text x="70" y="498" fill="#78350F" font-size="11">• Unmanaged CoroutineScope(Dispatchers.IO)</text>
+
+  <rect x="466" y="426" width="384" height="86" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+  <text x="482" y="448" fill="#92400E" font-size="13" font-weight="bold">RepairRepository Instance B (Admin)</text>
+  <text x="482" y="466" fill="#78350F" font-size="11">• Separate instance created in AdminActivity.onCreate()</text>
+  <text x="482" y="482" fill="#78350F" font-size="11">• Room changes sync via Flow; memory lists do NOT sync</text>
+  <text x="482" y="498" fill="#78350F" font-size="11">• Triggered FirebaseSyncRepository for catalog only</text>
+
+  <!-- Arrows ViewModels -> Repositories -->
+  <line x1="244" y1="400" x2="244" y2="424" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="658" y1="400" x2="658" y2="424" stroke="#EA580C" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+  <!-- Shared Room Database -->
+  <rect x="120" y="544" width="660" height="148" rx="12" fill="#ECFDF5" stroke="#16A34A" stroke-width="2"/>
+  <text x="140" y="570" fill="#065F46" font-size="15" font-weight="bold">Shared Local Storage: Room SQLite Database ("repairdekho_database", Version 8)</text>
+  <text x="140" y="592" fill="#047857" font-size="12">9 Tables (Entities): repair_bookings | user_preferences | serviceable_areas | device_models</text>
+  <text x="140" y="610" fill="#047857" font-size="12">repair_issues | repair_services | device_services | discount_codes | customer_reviews</text>
+  <rect x="140" y="624" width="620" height="54" rx="8" fill="#FEF2F2" stroke="#EF4444"/>
+  <text x="154" y="644" fill="#991B1B" font-size="11.5" font-weight="bold">DB Caveats: Zero Foreign Keys | exportSchema=false | fallbackToDestructiveMigration() wipes data on mismatch</text>
+  <text x="154" y="663" fill="#991B1B" font-size="11.5">allowBackup="true" exposes PII | Overlapping service tables | technicianPhone not saved in BookingDao</text>
+
+  <!-- Arrows Repositories -> Room DB -->
+  <line x1="260" y1="512" x2="320" y2="542" stroke="#16A34A" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <line x1="640" y1="512" x2="580" y2="542" stroke="#16A34A" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Local Hardware / OS Integrations -->
+  <rect x="54" y="722" width="380" height="148" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+  <text x="70" y="746" fill="#0F172A" font-size="13" font-weight="bold">Device Hardware &amp; External Intents</text>
+  <text x="70" y="768" fill="#334155" font-size="11.5">• LocationHelper: FusedLocation + Geocoder</text>
+  <text x="70" y="786" fill="#DC2626" font-size="11" font-weight="bold">  BUG: Falls back to hardcoded "201301" on null/failure!</text>
+  <text x="70" y="806" fill="#334155" font-size="11.5">• Phone Dialer (Intent.ACTION_DIAL) &amp; Maps (geo:0,0)</text>
+  <text x="70" y="824" fill="#334155" font-size="11.5">• WhatsApp Deep Link (https://wa.me/...)</text>
+  <text x="70" y="842" fill="#D97706" font-size="11">• POST_NOTIFICATIONS asked, zero notifications built</text>
+
+  <!-- FirebaseSyncRepository Box -->
+  <rect x="466" y="722" width="384" height="148" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="482" y="746" fill="#991B1B" font-size="13" font-weight="bold">FirebaseSyncRepository + RemoteCatalogSource</text>
+  <text x="482" y="766" fill="#334155" font-size="11.5">• Only handles catalog_models &amp; catalog_services</text>
+  <text x="482" y="784" fill="#334155" font-size="11.5">• Bookings, Reviews, Coupons, Users NOT synced</text>
+  <text x="482" y="804" fill="#DC2626" font-size="11.5" font-weight="bold">• FirebaseApp.getApps() is EMPTY (no google-services.json)</text>
+  <text x="482" y="822" fill="#DC2626" font-size="11.5" font-weight="bold">• INTERNET permission MISSING in AndroidManifest.xml</text>
+  <text x="482" y="840" fill="#B45309" font-size="11">• Silently falls back to InMemoryFirebaseRemoteCatalogSource</text>
+  <text x="482" y="856" fill="#B45309" font-size="11">  and returns fake success to UI ("Firebase Synced")</text>
+
+  <line x1="244" y1="692" x2="244" y2="720" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowGray)"/>
+  <line x1="658" y1="692" x2="658" y2="720" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrowOrange)"/>
+
+  <!-- Right Column: External Cloud & Missing Modules -->
+  <rect x="896" y="156" width="352" height="218" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="916" y="184" fill="#991B1B" font-size="15" font-weight="bold">MISSING: Cloud Backend &amp; APIs</text>
+  <text x="916" y="210" fill="#7F1D1D" font-size="12">• No Custom Backend Server / REST API</text>
+  <text x="916" y="232" fill="#7F1D1D" font-size="12">• No google-services.json or Firebase Project</text>
+  <text x="916" y="254" fill="#7F1D1D" font-size="12">• No firestore.rules / Security Rules</text>
+  <text x="916" y="276" fill="#7F1D1D" font-size="12">• No Firebase Auth / SMS OTP / Google Sign-In</text>
+  <text x="916" y="298" fill="#7F1D1D" font-size="12">• No Payment Gateway (Razorpay / UPI / Stripe)</text>
+  <text x="916" y="320" fill="#7F1D1D" font-size="12">• No Cloud Storage (Photos / Invoices / PDFs)</text>
+  <text x="916" y="342" fill="#7F1D1D" font-size="12">• No Wikipedia API, Google Search, or Live SEO</text>
+
+  <!-- Broken connection line to cloud -->
+  <line x1="850" y1="790" x2="960" y2="376" stroke="#DC2626" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#arrowRed)"/>
+  <rect x="875" y="545" width="142" height="36" rx="6" fill="#FEE2E2" stroke="#DC2626"/>
+  <text x="886" y="562" fill="#991B1B" font-size="10.5" font-weight="bold">NO NETWORK SYNC</text>
+  <text x="886" y="575" fill="#991B1B" font-size="10">Offline Fallback Active</text>
+
+  <!-- Missing Technician App -->
+  <rect x="896" y="400" width="352" height="170" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="916" y="428" fill="#991B1B" font-size="15" font-weight="bold">MISSING: Technician Application</text>
+  <text x="916" y="454" fill="#7F1D1D" font-size="12">• No Technician Login screen or Activity</text>
+  <text x="916" y="476" fill="#7F1D1D" font-size="12">• No Assigned Jobs inbox</text>
+  <text x="916" y="498" fill="#7F1D1D" font-size="12">• No Status Update or Photo/Video upload</text>
+  <text x="916" y="520" fill="#7F1D1D" font-size="12">• Only 4 hardcoded profiles exist in</text>
+  <text x="916" y="538" fill="#7F1D1D" font-size="12">  RepairRepository.technicians</text>
+
+  <!-- Unused Dependencies Box -->
+  <rect x="896" y="596" width="352" height="296" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8"/>
+  <text x="916" y="624" fill="#334155" font-size="14" font-weight="bold">Unused Libraries Bundled in Gradle</text>
+  <text x="916" y="646" fill="#475569" font-size="11.5">(Compiled into APK with zero Kotlin imports)</text>
+  <text x="916" y="676" fill="#1E293B" font-size="12">• Retrofit + OkHttp + Logging Interceptor</text>
+  <text x="916" y="698" fill="#1E293B" font-size="12">• Moshi Kotlin + Moshi Codegen (KSP)</text>
+  <text x="916" y="720" fill="#1E293B" font-size="12">• Firebase AI Logic (firebase-ai)</text>
+  <text x="916" y="742" fill="#1E293B" font-size="12">• Firebase App Check (reCAPTCHA + Debug)</text>
+  <text x="916" y="776" fill="#475569" font-size="11.5">Commented Out in build.gradle.kts:</text>
+  <text x="916" y="796" fill="#475569" font-size="11">Navigation Compose, Coil, CameraX, DataStore,</text>
+  <text x="916" y="814" fill="#475569" font-size="11">Firebase Auth, Credential Manager, Accompanist</text>
+  <rect x="916" y="832" width="312" height="42" rx="6" fill="#E2E8F0"/>
+  <text x="928" y="850" fill="#334155" font-size="11" font-weight="bold">Note: Custom UI uses Material 3 + Vico?</text>
+  <text x="928" y="866" fill="#334155" font-size="11">Charts drawn manually via Compose Canvas</text>
+</svg>

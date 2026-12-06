@@ -1,0 +1,8 @@
+<resources>
+    <string name="submit_repair_request_title">Submit Repair Request</string>
+    <string name="submit_repair_request_subtitle">Choose your device model and specify the repair service</string>
+    <string name="select_device_model_title">1. Select Device Model</string>
+    <string name="specify_service_required_title">2. Specify Service Required</string>
+    <string name="custom_service_details_label">Specify Service or Problem Details</string>
+    <string name="submit_repair_request_cta">Submit Repair Request</string>
+</resources>

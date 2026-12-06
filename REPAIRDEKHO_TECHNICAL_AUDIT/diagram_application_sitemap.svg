@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 980" width="1320" height="980" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrBlue" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrOrange" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arrRed" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrPurple" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <rect width="1320" height="980" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1320" height="80" fill="#0F172A"/>
+  <text x="32" y="36" fill="#FFFFFF" font-size="22" font-weight="bold">RepairDekho — Complete Application Sitemap &amp; Screen Navigation</text>
+  <text x="32" y="60" fill="#94A3B8" font-size="13">2 Launcher Entry Points | No Jetpack Navigation Compose (Uses Enum Tab State + Modal Sheets + BackHandler)</text>
+
+  <!-- Legend -->
+  <rect x="32" y="94" width="1256" height="40" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="50" y="106" width="16" height="16" rx="3" fill="#2563EB"/>
+  <text x="74" y="119" fill="#1E293B" font-size="12" font-weight="bold">Customer Screen</text>
+  <rect x="210" y="106" width="16" height="16" rx="3" fill="#7C3AED"/>
+  <text x="234" y="119" fill="#1E293B" font-size="12" font-weight="bold">Modal / Bottom Sheet / Dialog</text>
+  <rect x="445" y="106" width="16" height="16" rx="3" fill="#EA580C"/>
+  <text x="469" y="119" fill="#1E293B" font-size="12" font-weight="bold">Admin Panel Screen</text>
+  <rect x="635" y="106" width="16" height="16" rx="3" fill="#DC2626"/>
+  <text x="659" y="119" fill="#1E293B" font-size="12" font-weight="bold">Dead / Unwired / Missing Screen or Security Bypass</text>
+
+  <!-- ENTRY 1: CUSTOMER LAUNCHER -->
+  <rect x="32" y="156" width="210" height="66" rx="10" fill="#0F172A"/>
+  <text x="48" y="182" fill="#38BDF8" font-size="11" font-weight="bold">LAUNCHER ICON 1</text>
+  <text x="48" y="204" fill="#FFFFFF" font-size="14" font-weight="bold">RepairDekho (Customer)</text>
+
+  <!-- Onboarding Gate -->
+  <rect x="290" y="152" width="290" height="74" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="306" y="176" fill="#1E3A8A" font-size="13" font-weight="bold">OnboardingGateScreen</text>
+  <text x="306" y="195" fill="#334155" font-size="11">Login Name + Mobile + Pincode Check</text>
+  <text x="306" y="212" fill="#DC2626" font-size="11">Mock OTP "4821" | Auto-passes on test/debug</text>
+
+  <line x1="242" y1="189" x2="288" y2="189" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <!-- Main Customer Scaffold -->
+  <rect x="32" y="254" width="640" height="440" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="32" y="254" width="640" height="34" rx="14" fill="#2563EB"/>
+  <text x="50" y="276" fill="#FFFFFF" font-size="14" font-weight="bold">MainActivity BottomBar + Center FAB (AppTab Enum Switching)</text>
+
+  <line x1="435" y1="226" x2="435" y2="252" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <!-- 4 Customer Tabs -->
+  <rect x="52" y="304" width="142" height="118" rx="8" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="64" y="324" fill="#1E3A8A" font-size="12.5" font-weight="bold">Tab 1: HomeScreen</text>
+  <text x="64" y="342" fill="#334155" font-size="10.5">• Header + GPS City</text>
+  <text x="64" y="357" fill="#334155" font-size="10.5">• 4 Hero Banners</text>
+  <text x="64" y="372" fill="#334155" font-size="10.5">• Brand/Model Picker</text>
+  <text x="64" y="387" fill="#334155" font-size="10.5">• Model Reviews + Wiki</text>
+  <text x="64" y="402" fill="#334155" font-size="10.5">• Home Testimonials</text>
+
+  <rect x="206" y="304" width="142" height="118" rx="8" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="218" y="324" fill="#1E3A8A" font-size="12.5" font-weight="bold">Tab 2: MyRepairs</text>
+  <text x="218" y="342" fill="#334155" font-size="10.5">• Active vs Past Jobs</text>
+  <text x="218" y="357" fill="#334155" font-size="10.5">• 4-Stage Tracker</text>
+  <text x="218" y="372" fill="#334155" font-size="10.5">• Call/WA Tech &amp; Help</text>
+  <text x="218" y="387" fill="#334155" font-size="10.5">• Cancel Order</text>
+  <text x="218" y="402" fill="#334155" font-size="10.5">• Rate &amp; Invoice/Warranty</text>
+
+  <rect x="360" y="304" width="142" height="118" rx="8" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="372" y="324" fill="#1E3A8A" font-size="12.5" font-weight="bold">Tab 3: Accessories</text>
+  <text x="372" y="342" fill="#334155" font-size="10.5">• 5 Hardcoded Items</text>
+  <text x="372" y="357" fill="#334155" font-size="10.5">• Category Filter Chips</text>
+  <text x="372" y="372" fill="#334155" font-size="10.5">• Add to Cart (Memory)</text>
+  <text x="372" y="387" fill="#DC2626" font-size="10.5">• No Checkout Screen!</text>
+  <text x="372" y="402" fill="#334155" font-size="10.5">• Back -> Home</text>
+
+  <rect x="514" y="304" width="142" height="118" rx="8" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="526" y="324" fill="#1E3A8A" font-size="12.5" font-weight="bold">Tab 4: Profile</text>
+  <text x="526" y="342" fill="#334155" font-size="10.5">• Edit Name/Phone/Addr</text>
+  <text x="526" y="357" fill="#334155" font-size="10.5">• Coupons List</text>
+  <text x="526" y="372" fill="#334155" font-size="10.5">• Warranty Policy Dialog</text>
+  <text x="526" y="387" fill="#334155" font-size="10.5">• Call/WA Support</text>
+  <text x="526" y="402" fill="#DC2626" font-size="10.5">• Open Admin Panel</text>
+
+  <!-- Location Gating Bug Note -->
+  <rect x="52" y="434" width="604" height="32" rx="6" fill="#FEE2E2" stroke="#DC2626"/>
+  <text x="64" y="454" fill="#991B1B" font-size="11" font-weight="bold">BUG: MainActivity blocks MyRepairs, Accessories &amp; Profile if location permission denied (triggers GPS dialog)</text>
+
+  <!-- Customer Modals & Booking Wizard -->
+  <rect x="52" y="482" width="290" height="192" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+  <text x="68" y="504" fill="#5B21B6" font-size="13" font-weight="bold">MultiStepBookingSheet (Modal)</text>
+  <text x="68" y="524" fill="#334155" font-size="11">Step 1: Device Type &amp; Brand</text>
+  <text x="68" y="541" fill="#334155" font-size="11">Step 2: Model Search &amp; S/N Selection</text>
+  <text x="68" y="558" fill="#334155" font-size="11">Step 3: Issues / Inspection Only (Rs.149)</text>
+  <text x="68" y="575" fill="#334155" font-size="11">Step 4: Address, Pincode Check, Date/Slot</text>
+  <text x="68" y="592" fill="#334155" font-size="11">Step 5: Coupon, Total &amp; Confirm Booking</text>
+  <rect x="68" y="606" width="258" height="24" rx="5" fill="#EDE9FE" stroke="#8B5CF6"/>
+  <text x="78" y="622" fill="#5B21B6" font-size="10.5" font-weight="bold">Minimize -> MinimizedBookingBar (Persistent)</text>
+  <rect x="68" y="636" width="258" height="26" rx="5" fill="#DCFCE7" stroke="#16A34A"/>
+  <text x="78" y="653" fill="#166534" font-size="10.5" font-weight="bold">Confirm -> Navigates to Tab 2 (My Repairs)</text>
+
+  <!-- Supporting Dialogs -->
+  <rect x="360" y="482" width="296" height="192" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+  <text x="376" y="504" fill="#5B21B6" font-size="13" font-weight="bold">Secondary Modals &amp; Dialogs</text>
+  <text x="376" y="524" fill="#334155" font-size="11">• DeviceBrandModelBottomSheet (Home Picker)</text>
+  <text x="376" y="542" fill="#334155" font-size="11">• WriteReviewModal (Submit -> Room)</text>
+  <text x="376" y="560" fill="#334155" font-size="11">• QuickActionNavigationSheet (FAB / Top Menu)</text>
+  <text x="376" y="578" fill="#334155" font-size="11">• City Selector &amp; Active Offers Dialogs</text>
+  <text x="376" y="596" fill="#334155" font-size="11">• LocationPermissionRationaleDialog</text>
+  <text x="376" y="614" fill="#334155" font-size="11">• InvoiceWarrantyDialog / Cancel / Rate Dialogs</text>
+  <text x="376" y="632" fill="#334155" font-size="11">• WarrantyTermsDialog / EditProfileDialog</text>
+  <text x="376" y="652" fill="#64748B" font-size="10.5">(Dead unused sheet: BookingBottomSheet)</text>
+
+  <!-- Unwired Screen -->
+  <rect x="32" y="720" width="310" height="72" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="48" y="744" fill="#991B1B" font-size="12.5" font-weight="bold">UnserviceableAreaScreen (DEAD / UNWIRED)</text>
+  <text x="48" y="763" fill="#7F1D1D" font-size="11">Imported in MainActivity.kt:56 but NEVER called</text>
+  <text x="48" y="779" fill="#7F1D1D" font-size="11">or rendered anywhere in the UI</text>
+
+  <!-- External Intents -->
+  <rect x="362" y="720" width="310" height="72" rx="10" fill="#F1F5F9" stroke="#475569"/>
+  <text x="378" y="744" fill="#0F172A" font-size="12.5" font-weight="bold">Exit Points (External OS Intents)</text>
+  <text x="378" y="763" fill="#334155" font-size="11">• Phone Dialer (tel:), WhatsApp (wa.me/)</text>
+  <text x="378" y="779" fill="#334155" font-size="11">• Google Maps (geo:0,0?q=...)</text>
+
+  <!-- ENTRY 2: ADMIN LAUNCHER -->
+  <rect x="740" y="156" width="230" height="66" rx="10" fill="#0F172A"/>
+  <text x="756" y="182" fill="#FDBA74" font-size="11" font-weight="bold">LAUNCHER ICON 2 (Exported)</text>
+  <text x="756" y="204" fill="#FFFFFF" font-size="14" font-weight="bold">RepairDekho Admin</text>
+
+  <!-- Security Breach Arrows Customer -> Admin -->
+  <path d="M 656 392 L 738 300" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,4" fill="none" marker-end="url(#arrRed)"/>
+  <rect x="598" y="228" width="218" height="24" rx="5" fill="#FEE2E2" stroke="#DC2626"/>
+  <text x="606" y="244" fill="#991B1B" font-size="10.5" font-weight="bold">NO AUTH: Direct Customer -> Admin</text>
+
+  <!-- Admin Scaffold -->
+  <rect x="740" y="254" width="548" height="538" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <rect x="740" y="254" width="548" height="34" rx="14" fill="#EA580C"/>
+  <text x="758" y="276" fill="#FFFFFF" font-size="14" font-weight="bold">AdminActivity -> AdminPanelScreen (Local selectedTab: 0..4)</text>
+
+  <line x1="855" y1="222" x2="855" y2="252" stroke="#EA580C" stroke-width="2" marker-end="url(#arrOrange)"/>
+
+  <!-- 5 Admin Tabs -->
+  <rect x="760" y="304" width="248" height="92" rx="8" fill="#FFF7ED" stroke="#F97316"/>
+  <text x="774" y="325" fill="#9A3412" font-size="12.5" font-weight="bold">Tab 0: Zones (Areas)</text>
+  <text x="774" y="344" fill="#334155" font-size="11">• View 6+ Pincode Zones</text>
+  <text x="774" y="360" fill="#334155" font-size="11">• Add Pincode / City / Min Order</text>
+  <text x="774" y="376" fill="#334155" font-size="11">• Active Switch &amp; Delete</text>
+
+  <rect x="1022" y="304" width="248" height="92" rx="8" fill="#FFF7ED" stroke="#F97316"/>
+  <text x="1036" y="325" fill="#9A3412" font-size="12.5" font-weight="bold">Tab 1: Orders (Bookings)</text>
+  <text x="1036" y="344" fill="#334155" font-size="11">• Search + Status Filter Chips</text>
+  <text x="1036" y="360" fill="#334155" font-size="11">• Status Dropdown + Assign Tech</text>
+  <text x="1036" y="376" fill="#334155" font-size="11">• Open Order Detail / Call / WA</text>
+
+  <rect x="760" y="408" width="248" height="82" rx="8" fill="#FFF7ED" stroke="#F97316"/>
+  <text x="774" y="429" fill="#9A3412" font-size="12.5" font-weight="bold">Tab 2: Fleet (Technicians)</text>
+  <text x="774" y="448" fill="#334155" font-size="11">• Read-only list of 4 hardcoded techs</text>
+  <text x="774" y="464" fill="#334155" font-size="11">• Call button (Intent.ACTION_DIAL)</text>
+  <text x="774" y="480" fill="#DC2626" font-size="10.5">• Cannot Add/Edit technicians</text>
+
+  <rect x="1022" y="408" width="248" height="82" rx="8" fill="#FFF7ED" stroke="#F97316"/>
+  <text x="1036" y="429" fill="#9A3412" font-size="12.5" font-weight="bold">Tab 4: Reviews (Moderation)</text>
+  <text x="1036" y="448" fill="#334155" font-size="11">• View &amp; Filter Model Reviews</text>
+  <text x="1036" y="464" fill="#334155" font-size="11">• Delete review from Room</text>
+
+  <rect x="760" y="502" width="510" height="108" rx="8" fill="#FFF7ED" stroke="#F97316"/>
+  <text x="774" y="524" fill="#9A3412" font-size="12.5" font-weight="bold">Tab 3: Catalog -> AdminCatalogScreen &amp; AdminAddCatalogEntityScreen</text>
+  <text x="774" y="544" fill="#334155" font-size="11">• Models CRUD (Add, Price Edit, Active Switch, Delete) -> Room + Mock Firebase Sync</text>
+  <text x="774" y="562" fill="#334155" font-size="11">• Services CRUD (Add, Cost Edit, Active Switch, Delete) + Price Chart</text>
+  <text x="774" y="580" fill="#D97706" font-size="11">• Note: Alternate AdminCatalogSection (with Coupons subtab) exists in AdminCatalogTab.kt</text>
+  <text x="774" y="596" fill="#D97706" font-size="11">  but Tab 3 currently renders AdminCatalogScreen (without Coupons subtab!)</text>
+
+  <!-- Admin Sub-Screens & Modals -->
+  <rect x="760" y="624" width="248" height="150" rx="8" fill="#F5F3FF" stroke="#7C3AED"/>
+  <text x="774" y="646" fill="#5B21B6" font-size="12" font-weight="bold">AdminOrderDetailDetailView</text>
+  <text x="774" y="665" fill="#334155" font-size="10.5">• Full-screen order breakdown</text>
+  <text x="774" y="681" fill="#334155" font-size="10.5">• Status update + Tech assign</text>
+  <text x="774" y="697" fill="#334155" font-size="10.5">• Call / WA / Maps &amp; Log Contact</text>
+  <text x="774" y="713" fill="#334155" font-size="10.5">• BackHandler returns to Orders</text>
+  <text x="774" y="732" fill="#5B21B6" font-size="10.5" font-weight="bold">+ TechnicianSelectModal</text>
+  <text x="774" y="748" fill="#5B21B6" font-size="10.5" font-weight="bold">+ CustomerProfileDossierDialog</text>
+
+  <rect x="1022" y="624" width="248" height="150" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="1036" y="646" fill="#1E3A8A" font-size="12" font-weight="bold">Admin Top Bar Switch Actions</text>
+  <text x="1036" y="666" fill="#334155" font-size="11">• "Customer App" -> Launches</text>
+  <text x="1036" y="682" fill="#334155" font-size="11">  MainActivity directly</text>
+  <text x="1036" y="702" fill="#334155" font-size="11">• "Reset Gate" -> Clears onboarding</text>
+  <text x="1036" y="718" fill="#334155" font-size="11">  state in Room &amp; opens MainActivity</text>
+  <text x="1036" y="738" fill="#334155" font-size="11">• "Exit" -> finish()</text>
+
+  <!-- MISSING TECHNICIAN APP -->
+  <rect x="32" y="818" width="1256" height="134" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" stroke-dasharray="7,5"/>
+  <text x="54" y="848" fill="#991B1B" font-size="16" font-weight="bold">CATEGORY C: TECHNICIAN APPLICATION — 100% MISSING / NOT IMPLEMENTED</text>
+  <text x="54" y="876" fill="#7F1D1D" font-size="12.5">Discovered: 0 Activities | 0 Screens | 0 ViewModels | 0 Login Flows | 0 Job Queues | 0 Repair Photo/Video Uploads</text>
+  <text x="54" y="900" fill="#7F1D1D" font-size="12.5">Only 4 static TechnicianItem objects exist in RepairRepository.technicians (Arjun Mehta, Vikram Rathore, Sandeep Verma, Rohit Sharma).</text>
+  <text x="54" y="924" fill="#7F1D1D" font-size="12.5">Technicians cannot log in, see jobs, update repair status, upload doorstep inspection photos, or collect payments inside any app module.</text>
+</svg>

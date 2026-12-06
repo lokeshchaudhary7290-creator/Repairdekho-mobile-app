@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 860" width="1340" height="860" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arrRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrOrange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+
+  <rect width="1340" height="860" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1340" height="82" fill="#0F172A"/>
+  <text x="32" y="36" fill="#FFFFFF" font-size="22" font-weight="bold">RepairDekho — Data Flow Diagram (Intended Cloud Flow vs. Actual Local Implementation)</text>
+  <text x="32" y="60" fill="#94A3B8" font-size="13">Comparing Standard Multi-App Architecture against Verified Source Code Behavior</text>
+
+  <!-- SECTION A: STANDARD / INTENDED PIPELINE -->
+  <rect x="32" y="102" width="1276" height="196" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="52" y="130" fill="#334155" font-size="14" font-weight="bold">A. REFERENCE PIPELINE (From Business Requirement — What Fails Today Across Devices)</text>
+
+  <rect x="52" y="154" width="160" height="76" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="72" y="184" fill="#1E3A8A" font-size="13" font-weight="bold">Customer App</text>
+  <text x="72" y="206" fill="#334155" font-size="11">Submits booking</text>
+
+  <rect x="260" y="154" width="170" height="76" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-dasharray="5,4"/>
+  <text x="282" y="184" fill="#991B1B" font-size="13" font-weight="bold">REST API / Auth</text>
+  <text x="282" y="206" fill="#DC2626" font-size="11" font-weight="bold">MISSING (No API)</text>
+
+  <rect x="478" y="154" width="170" height="76" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-dasharray="5,4"/>
+  <text x="498" y="184" fill="#991B1B" font-size="13" font-weight="bold">Cloud Database</text>
+  <text x="498" y="206" fill="#DC2626" font-size="11" font-weight="bold">BROKEN (No Config)</text>
+
+  <rect x="696" y="154" width="160" height="76" rx="8" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="722" y="184" fill="#9A3412" font-size="13" font-weight="bold">Admin Panel</text>
+  <text x="722" y="206" fill="#334155" font-size="11">Assigns Technician</text>
+
+  <rect x="904" y="154" width="170" height="76" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-dasharray="5,4"/>
+  <text x="920" y="184" fill="#991B1B" font-size="13" font-weight="bold">Technician App</text>
+  <text x="920" y="206" fill="#DC2626" font-size="11" font-weight="bold">MISSING MODULE</text>
+
+  <rect x="1122" y="154" width="166" height="76" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-dasharray="5,4"/>
+  <text x="1136" y="184" fill="#991B1B" font-size="13" font-weight="bold">Live Cloud Push</text>
+  <text x="1136" y="206" fill="#DC2626" font-size="11" font-weight="bold">MISSING (No FCM)</text>
+
+  <line x1="212" y1="192" x2="258" y2="192" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrRed)"/>
+  <line x1="430" y1="192" x2="476" y2="192" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrRed)"/>
+  <line x1="648" y1="192" x2="694" y2="192" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrRed)"/>
+  <line x1="856" y1="192" x2="902" y2="192" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrRed)"/>
+  <line x1="1074" y1="192" x2="1120" y2="192" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrRed)"/>
+
+  <text x="52" y="272" fill="#991B1B" font-size="12" font-weight="bold">Result: Customer &amp; Admin only see each other's updates when running on the EXACT SAME PHONE via local SQLite Room!</text>
+
+  <!-- SECTION B: VERIFIED ACTUAL DATA FLOW ON DEVICE -->
+  <rect x="32" y="318" width="1276" height="512" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+  <text x="52" y="346" fill="#0F172A" font-size="15" font-weight="bold">B. ACTUAL CODE-VERIFIED DATA FLOW (Inside Single Device / Same APK)</text>
+
+  <!-- Customer Side -->
+  <rect x="54" y="370" width="320" height="230" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="72" y="394" fill="#1E3A8A" font-size="13.5" font-weight="bold">Customer App (MainActivity)</text>
+  <text x="72" y="420" fill="#1E293B" font-size="11.5" font-weight="bold">Data Originating Here:</text>
+  <text x="72" y="438" fill="#334155" font-size="11">• Profile &amp; Onboarding (Name, Phone, Address)</text>
+  <text x="72" y="454" fill="#334155" font-size="11">• New Booking (Brand, Model, Issues, Note,</text>
+  <text x="72" y="470" fill="#334155" font-size="11">  Pincode, Coupon, Calibrated Total)</text>
+  <text x="72" y="486" fill="#334155" font-size="11">• Booking Cancellation + Reason</text>
+  <text x="72" y="502" fill="#334155" font-size="11">• Order Star Rating &amp; Customer Reviews</text>
+  <text x="72" y="518" fill="#334155" font-size="11">• GPS / Geocoder Pincode (or fallback "201301")</text>
+  <rect x="72" y="534" width="284" height="50" rx="6" fill="#DBEAFE" stroke="#3B82F6"/>
+  <text x="82" y="553" fill="#1E40AF" font-size="11" font-weight="bold">Memory-Only State (Lost Across Admin / Restart):</text>
+  <text x="82" y="570" fill="#1E40AF" font-size="10.5">Accessories Cart, Minimized Wizard Step, Permissions</text>
+
+  <!-- Center: Room DB -->
+  <rect x="466" y="370" width="380" height="230" rx="10" fill="#ECFDF5" stroke="#16A34A" stroke-width="2"/>
+  <text x="486" y="394" fill="#065F46" font-size="14" font-weight="bold">Local Room SQLite Singleton ("repairdekho_database")</text>
+  <text x="486" y="420" fill="#047857" font-size="11.5" font-weight="bold">Real-Time Reactive Sync (Same Phone Only):</text>
+  <text x="486" y="440" fill="#334155" font-size="11">1. Customer creates booking -> bookingDao.insertBooking()</text>
+  <text x="486" y="458" fill="#334155" font-size="11">2. Room Flow emits -> Admin Repository B sees order</text>
+  <text x="486" y="476" fill="#334155" font-size="11">3. Admin assigns tech / changes status -> bookingDao updates</text>
+  <text x="486" y="494" fill="#334155" font-size="11">4. Room Flow emits -> Customer MyRepairs sees update</text>
+  <text x="486" y="512" fill="#334155" font-size="11">5. Admin edits Areas/Models/Services/Coupons -> Customer sees</text>
+  <rect x="486" y="530" width="340" height="54" rx="6" fill="#FEE2E2" stroke="#DC2626"/>
+  <text x="496" y="549" fill="#991B1B" font-size="11" font-weight="bold">DATA DROP: Admin updates tech phone in RAM only;</text>
+  <text x="496" y="566" fill="#991B1B" font-size="10.5">Room resets technicianPhone to "+91 98765 43210" on reload!</text>
+
+  <!-- Admin Side -->
+  <rect x="938" y="370" width="348" height="230" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="956" y="394" fill="#9A3412" font-size="13.5" font-weight="bold">Admin Suite (AdminActivity)</text>
+  <text x="956" y="420" fill="#1E293B" font-size="11.5" font-weight="bold">Data Originating Here:</text>
+  <text x="956" y="438" fill="#334155" font-size="11">• Booking Status (Scheduled -> Completed/Cancelled)</text>
+  <text x="956" y="454" fill="#334155" font-size="11">• Technician Assignment (from 4 hardcoded techs)</text>
+  <text x="956" y="470" fill="#334155" font-size="11">• Contact Logs (callCount + lastContactNote)</text>
+  <text x="956" y="486" fill="#334155" font-size="11">• Pincode Service Zones (Add/Toggle/Delete)</text>
+  <text x="956" y="502" fill="#334155" font-size="11">• Models, Services &amp; Coupon CRUD</text>
+  <text x="956" y="518" fill="#334155" font-size="11">• Delete Customer Reviews</text>
+  <rect x="956" y="534" width="312" height="50" rx="6" fill="#FFEDD5" stroke="#F97316"/>
+  <text x="966" y="553" fill="#9A3412" font-size="11" font-weight="bold">Warning: Separate RepairRepository Instance B!</text>
+  <text x="966" y="570" fill="#9A3412" font-size="10.5">No network push; two separate phones NEVER share data.</text>
+
+  <!-- Bidirectional arrows Customer <-> Room <-> Admin -->
+  <line x1="374" y1="450" x2="464" y2="450" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+  <line x1="464" y1="490" x2="374" y2="490" stroke="#16A34A" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+  <line x1="936" y1="450" x2="848" y2="450" stroke="#EA580C" stroke-width="2.5" marker-end="url(#arrOrange)"/>
+  <line x1="848" y1="490" x2="936" y2="490" stroke="#16A34A" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+
+  <!-- Bottom Row: Cloud Sync & Technician Dead Ends -->
+  <rect x="466" y="644" width="440" height="160" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="486" y="670" fill="#991B1B" font-size="13.5" font-weight="bold">FirebaseSyncRepository (Catalog Sync Dead-End)</text>
+  <text x="486" y="694" fill="#334155" font-size="11.5">• Triggered ONLY for Models &amp; Repair Services</text>
+  <text x="486" y="714" fill="#334155" font-size="11.5">• FirestoreRemoteCatalogSource checks FirebaseApp.getApps()</text>
+  <text x="486" y="734" fill="#DC2626" font-size="11.5" font-weight="bold">• Always empty -> diverts to InMemoryFirebaseRemoteCatalogSource</text>
+  <text x="486" y="754" fill="#334155" font-size="11.5">• Returns success=true locally without touching internet</text>
+  <text x="486" y="774" fill="#991B1B" font-size="11.5">• Bookings, Reviews, Coupons, Pincodes never attempt cloud sync</text>
+
+  <line x1="1060" y1="600" x2="908" y2="680" stroke="#EA580C" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrOrange)"/>
+  <line x1="656" y1="600" x2="656" y2="642" stroke="#16A34A" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="938" y="644" width="348" height="160" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+  <text x="956" y="670" fill="#0F172A" font-size="13.5" font-weight="bold">External Handoffs (Manual Only)</text>
+  <text x="956" y="696" fill="#334155" font-size="11.5">• Technician dispatch happens via manual phone</text>
+  <text x="956" y="714" fill="#334155" font-size="11.5">  call (tel:) — NO automated push to technician</text>
+  <text x="956" y="736" fill="#334155" font-size="11.5">• Customer support opens Dialer / WhatsApp</text>
+  <text x="956" y="756" fill="#334155" font-size="11.5">• Navigation opens Google Maps app</text>
+  <text x="956" y="778" fill="#DC2626" font-size="11.5" font-weight="bold">• No webhooks, SMS, or push notifications</text>
+
+  <rect x="54" y="644" width="320" height="160" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="72" y="670" fill="#92400E" font-size="13.5" font-weight="bold">Pricing &amp; Review Calculation Gap</text>
+  <text x="72" y="696" fill="#78350F" font-size="11.5">• Step 3/Header uses calibrated pricing</text>
+  <text x="72" y="714" fill="#78350F" font-size="11.5">  (startingPrice * 0.6 / 0.7 / 0.45)</text>
+  <text x="72" y="734" fill="#DC2626" font-size="11.5" font-weight="bold">• Step 5 itemized list &amp; Minimized Bar show</text>
+  <text x="72" y="752" fill="#DC2626" font-size="11.5" font-weight="bold">  uncalibrated raw issue.estimatedCost!</text>
+  <text x="72" y="776" fill="#78350F" font-size="11">• Home review modal pins serviceId="issue_screen"</text>
+</svg>
